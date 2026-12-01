@@ -11,4 +11,4 @@ COPY migrations ./migrations
 COPY alembic.ini .
 
 EXPOSE 8000
-CMD ["sh", "-c", "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]
+CMD ["sh", "-c", "alembic upgrade head && if [ \"${SEED_DEMO_USERS:-false}\" = \"true\" ]; then python -m app.seed_demo; fi && uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]
