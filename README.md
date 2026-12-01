@@ -101,9 +101,14 @@ startup. The local Compose secret defaults are for development only. Set `JWT_SE
 
 The root `render.yaml` Blueprint defines a PostgreSQL database, API service with a persistent image
 disk, and frontend. Create a new Blueprint from this repository in Render and review the plan costs.
-Set the optional SMTP, Twilio, or S3 secrets in the Render dashboard after provisioning. The API
-uses an in-process WebSocket connection manager, so run a single API instance unless a shared
-message broker is added for multi-instance broadcasts.
+The API automatically migrates the database and creates the admin and staff accounts at startup.
+The blueprint generates their passwords; retrieve them from the API service's Environment page in
+Render. Change them after the first sign-in. Set optional SMTP, Twilio, or S3 secrets in the Render
+dashboard after provisioning. The API uses an in-process WebSocket connection manager, so run a
+single API instance unless a shared message broker is added for multi-instance broadcasts.
+
+For Docker Compose, set `SEED_DEMO_USERS=true` and configure `ADMIN_PASSWORD` and `STAFF_PASSWORD`
+in the environment if you want the API to create admin and staff accounts.
 
 ## Database URL
 
