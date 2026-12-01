@@ -1,0 +1,100 @@
+@import "leaflet/dist/leaflet.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --page: #f3f5fb;
+  --ink: #17213c;
+  --muted: #64708a;
+  --brand: #5146d8;
+  --brand-dark: #4035bd;
+  --brand-soft: #eeedff;
+  --line: #e0e5f0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+header.sticky {
+  border-color: #303b59;
+  background: rgba(23, 33, 60, 0.96);
+  color: #f8f9ff;
+}
+
+header.sticky button[aria-label="Sign out"] {
+  border-color: #46516f;
+  color: #f8f9ff;
+}
+
+header.sticky [class~="text-emerald-700"] {
+  color: #b9b4ff;
+}
+
+[class~="bg-emerald-700"],
+[class~="bg-emerald-600"] {
+  background-color: var(--brand);
+}
+
+[class~="bg-emerald-700"]:hover,
+[class~="bg-emerald-600"]:hover,
+[class~="hover:bg-emerald-800"]:hover {
+  background-color: var(--brand-dark);
+}
+
+[class~="text-emerald-800"],
+[class~="text-emerald-700"],
+[class~="text-emerald-600"] {
+  color: var(--brand);
+}
+
+[class~="text-emerald-800"] {
+  color: #4035bd;
+}
+
+[class~="bg-emerald-50"] {
+  background-color: var(--brand-soft);
+}
+
+[class~="border-emerald-600"],
+[class~="border-emerald-500"] {
+  border-color: var(--brand);
+}
+
+[class~="focus:border-emerald-600"]:focus {
+  border-color: var(--brand);
+}
+
+[class~="bg-slate-50"],
+[class~="bg-slate-100"] {
+  background-color: #f0f2fa;
+}
+
+[class~="bg-[#eaf4ee]"] {
+  background-color: #e9ebff;
+}
+
+[class~="bg-[#dcebe1]"] {
+  background-color: #dfe1fb;
+}
+
+main > section:not(:first-child) article,
+main > section article {
+  border-color: var(--line);
+}
